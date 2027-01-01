@@ -1,0 +1,21 @@
+{
+  "format_version": 2,
+  "items": {
+    "minecraft:leather_boots": [
+      {
+        "type": "definition",
+        "model": "flyingfishboots:flying_fish_boots",
+        "bedrock_identifier": "flyingfishboots:flying_fish_boots",
+        "display_name": "Flying Fish Boots",
+        "bedrock_options": {
+          "icon": "flyingfishboots.flying_fish_boots",
+          "creative_category": "equipment",
+          "protection_value": 1
+        },
+        "components": {
+          "minecraft:equippable": {"slot": "feet"}
+        }
+      }
+    ]
+  }
+}
