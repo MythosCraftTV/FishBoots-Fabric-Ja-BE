@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Flying Fish Boots",
+    "description": "Flying Fish Boots fuer Geyser",
+    "uuid": "82998b2b-f74f-427e-8050-6a3241a894ae",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {"type": "resources", "uuid": "09762e32-a7dd-41ad-808d-98815ffad9b9", "version": [1, 0, 0]}
+  ]
+}
