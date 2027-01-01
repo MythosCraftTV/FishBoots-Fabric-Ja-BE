@@ -1,0 +1,27 @@
+name: Build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - run: pip install pillow
+      - run: python3 tools/make_textures.py
+      - run: gradle build
+      - run: |
+          mkdir out
+          cp build/libs/*.jar geyser/geyser_mappings.json out/
+          (cd java-resourcepack && zip -r ../out/FlyingFishBoots-Java-RP.zip .)
+          (cd bedrock-resourcepack && zip -r ../out/FlyingFishBoots-Bedrock.mcpack .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlyingFishBoots
+          path: out/
